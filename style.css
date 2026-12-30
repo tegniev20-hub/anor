@@ -1,0 +1,93 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{--bg:#111;--fg:#f5f1ea;--card:#1c1c1f;--a:#ff7a45;background:var(--bg);color:var(--fg);font:17px/1.7 Manrope,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:16px 5%;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #8884}
+.logo{font-size:28px;font-weight:800;color:var(--a);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:inherit;text-decoration:none;font-size:14px;padding:4px 11px;border-radius:20px}
+nav a:hover{background:var(--a);color:#fff}
+.hero{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 5%;background-size:cover;background-position:center;color:#fff}
+.hero.plain{min-height:300px;color:var(--fg)}
+h1{font-size:clamp(40px,8vw,82px);line-height:1.1}
+h2{font-size:27px;line-height:1.25;margin-bottom:10px}
+.btn{display:inline-block;margin-top:20px;padding:12px 30px;border:0;border-radius:30px;background:var(--a);color:#fff;font:bold 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.content{max-width:1150px;margin:auto;padding:45px 5%;display:grid;gap:24px}
+img{width:100%;height:320px;object-fit:cover;display:block;background:#6664}
+.up{display:block;text-align:center;padding:25px;color:var(--a)}
+footer{text-align:center;padding:35px;border-top:1px solid #8884}
+footer a{color:var(--a)}
+
+/* 1. Главная: мозаика карточек */
+.index .content{grid-template-columns:repeat(6,1fr)}
+.index section{grid-column:span 2;background:var(--card);border-radius:24px;overflow:hidden}
+.index section>div{padding:22px}
+.index section:first-child,.index section:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.index img{height:260px}
+
+/* 2. Меню: бумажный список с круглыми фото */
+body.menu{--bg:#f7f0e1;--fg:#2d2318;--a:#9b2c1f;font-family:Georgia,serif}
+.menu .content{max-width:850px;gap:0}
+.menu section{display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:2px dotted #a89270}
+.menu img{width:130px;height:130px;border-radius:50%;flex-shrink:0;border:4px double var(--a)}
+
+/* 3. О нас: хронология */
+body.about{--bg:#eef3ea;--fg:#1f3327;--a:#2f7d55}
+.about .content{max-width:760px;border-left:4px solid var(--a);margin-block:45px;padding-block:0;gap:50px}
+.about section{position:relative;padding-left:20px}
+.about section::before{content:"";position:absolute;left:calc(-5.5vw - 8px);top:6px;width:18px;height:18px;border-radius:50%;background:var(--a)}
+.about img{border-radius:200px 200px 16px 16px;margin-bottom:18px;height:380px}
+
+/* 4. Шеф: журнал с номерами */
+body.chef{--bg:#0d0d0d;--a:#d4af5f;font-family:Georgia,serif}
+.chef .content{counter-reset:c;gap:80px}
+.chef section{display:grid;grid-template-columns:2fr 3fr;gap:50px;align-items:center}
+.chef section:nth-child(even) img{order:2}
+.chef img{height:460px;filter:grayscale(1)}
+.chef img:hover{filter:none}
+.chef h2::before{counter-increment:c;content:"0" counter(c);display:block;font-size:70px;color:var(--a)}
+
+/* 5. Галерея: плитка с подписями */
+body.gallery{--a:#e85d9e}
+.gallery .content{max-width:none;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-rows:320px;gap:6px;padding:6px}
+.gallery section{position:relative;overflow:hidden}
+.gallery section:first-child{grid-row:span 2}
+.gallery img{height:100%;transition:.5s}
+.gallery section:hover img{transform:scale(1.1)}
+.gallery section>div{position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(#0000,#000d)}
+
+/* 6. Банкеты: большие фотополосы */
+body.events{--bg:#1a0b16;--a:#c23b6b}
+.events .content{max-width:none;padding:0;gap:0}
+.events section{display:grid}
+.events section>*{grid-area:1/1}
+.events img{height:480px;filter:brightness(.4)}
+.events section>div{align-self:center;justify-self:start;margin:0 8%;max-width:520px;z-index:1;color:#fff}
+.events section:nth-child(even)>div{justify-self:end;text-align:right}
+
+/* 7. Доставка: яркие шаги */
+body.delivery{--bg:#fff8ec;--fg:#222;--a:#ef5b0c}
+.delivery .content{counter-reset:d;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.delivery section{background:#fff;border:3px solid #222;box-shadow:8px 8px 0 var(--a);padding:28px}
+.delivery section::before{counter-increment:d;content:counter(d);font-size:56px;font-weight:800;color:var(--a)}
+
+/* 8. Отзывы: облачка */
+body.reviews{--bg:#e9efff;--fg:#1b2450;--a:#4457d8}
+.reviews .content{display:block;columns:3 290px;column-gap:24px}
+.reviews section{break-inside:avoid;background:#fff;border-radius:28px 28px 28px 0;padding:28px;margin-bottom:24px}
+.reviews section:nth-child(3n+2){background:var(--a);color:#fff}
+
+/* 9. Бронь: форма и вопросы */
+body.booking{--bg:#08282b;--card:#0f3a3e;--a:#19b5a5}
+.booking .content{grid-template-columns:1fr 1fr;align-items:start}
+.booking section:first-child{grid-row:span 6;background:var(--card);padding:32px;border-radius:24px}
+.booking details{background:var(--card);padding:18px 22px;border-radius:14px}
+.booking summary{font-weight:bold;font-size:20px;cursor:pointer;color:var(--a)}
+form{display:grid;gap:10px;margin-top:15px}
+input{font:inherit;padding:12px;border-radius:10px;border:1px solid #8886;width:100%}
+
+/* 10. Контакты: таблица */
+body.contacts{--bg:#1d232b;--a:#f2c14e}
+.contacts .content{max-width:900px;gap:0}
+.contacts section{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:30px 0;border-bottom:1px solid #8886}
+.contacts h2{color:var(--a)}
+
+@media (max-width:750px){header{position:static}.content section,.content section:first-child{grid-column:1/-1!important;grid-row:auto!important}.index section:first-child,.index section:last-child,.chef section,.contacts section{grid-template-columns:1fr}.booking .content{grid-template-columns:1fr}.chef section:nth-child(even) img{order:0}.menu img{width:80px;height:80px}}
